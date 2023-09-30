@@ -2,9 +2,7 @@
 
 ## Background
 
-[About Taggloo](about-taggloo)
-
-* [About Taggloo](background/about.md)
+* [About Taggloo](about-taggloo)
 
 ## Planning
 
