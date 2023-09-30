@@ -6,7 +6,7 @@
 
 ## Planning
 
-* [Principles](planning/principles.md)
+* [Principles](principles.md)
 * [Roadmap](planning/roadmap.md)
 * [Architecture](planning/architecture.md)
 
