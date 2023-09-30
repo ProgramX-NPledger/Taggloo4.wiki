@@ -1,5 +1,3 @@
-# Road map
-
 Development of the Taggloo4 application will be extensive and prolonged.
 
 ## Phase I
