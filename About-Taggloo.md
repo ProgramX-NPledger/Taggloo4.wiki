@@ -1,8 +1,6 @@
-# About Taggloo
-
 Taggloo (in Manx Gaelic: _talking_) is a project that emerged from my own requirement to have an online source of Manx Gaelic words whilst learning and developing my skill-set.
 
-## Version History
+# Version History
 
 Taggloo has moved through various versions:
 
