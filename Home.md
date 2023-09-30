@@ -7,8 +7,8 @@
 ## Planning
 
 * [Principles](principles)
-* [Roadmap](planning/roadmap.md)
-* [Architecture](planning/architecture.md)
+* [Roadmap](roadmap)
+* [Architecture](architecture)
 
 ## User Documentation
 
