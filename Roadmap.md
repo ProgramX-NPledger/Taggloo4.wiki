@@ -7,13 +7,28 @@ Initial development and implementation of web-site to replace the current web-si
 * Planning and architecture
 * Initial web-site design and development
 * Implementation of API
+* Web-site foundation, which should be essentially white-label, configured for:
+  * From/To languages
+  * Site identity/theme/features
 * Publication of web-site
 * Publication of dictionary content:
   * Word translations
   * Phrase translations
+* Testing implementation
+* Integration with Docker
+* Enablement of CI/CD processes
+
+This will _not_ implement, or make available to users:
+
+* User accounts
+* Twitter/X integration
 
 ## Phase II
 
+* User accounts, including:
+  * Login
+  * Forgotten password workflow
+  * Profile editing
 * Voting and commenting on translations 
 * Indexing and publication of additional dictionary content:
   * Books
