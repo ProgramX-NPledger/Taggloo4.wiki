@@ -22,6 +22,7 @@
 ## Developer Documentation
 
 * [Get started with Development](get-started-with-development)
+* [Each time you come back](each-time-you-come-back)
 * How to:
   * Add a translator
   * Connect to the API
