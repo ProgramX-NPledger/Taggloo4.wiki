@@ -21,7 +21,7 @@
 
 ## Developer Documentation
 
-* Stuff
+* [Get started with Development](get-started-with-development)
 * How to:
   * Add a translator
   * Connect to the API
