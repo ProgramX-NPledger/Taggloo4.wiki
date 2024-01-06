@@ -24,5 +24,5 @@
 * [Get started with Development](get-started-with-development)
 * [Each time you come back](each-time-you-come-back)
 * How to:
-  * Add a translator
+  * [Use the API](use-the-api)
   * Connect to the API
