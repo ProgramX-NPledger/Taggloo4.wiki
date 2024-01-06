@@ -2,11 +2,22 @@ Development of the Taggloo4 application will be extensive and prolonged.
 
 ## Phase I
 
-Initial development and implementation of web-site to replace the current web-site version. This will implement almost like-for-like functionality, though will drop features such as Twitter/X integration.
+Establishment of server platform for purpose of accessing API resources and building data structures for use by clients, both internal and external.
 
 * Planning and architecture
-* Initial web-site design and development
+* Architecture of routing, eg. `/api/v4/`
 * Implementation of API
+* Implementation of Swagger
+* Security, including
+  * Establishment of Authentication
+  * Establishment of Authorization using Roles to separate consumer function
+* Enablement of CI/CD processes
+
+## Phase II
+
+Initial development and implementation of web-site to replace the current web-site version. This will implement almost like-for-like functionality, though will drop features such as Twitter/X integration.
+
+* Initial web-site design and development
 * Web-site foundation, which should be essentially white-label, configured for:
   * From/To languages
   * Site identity/theme/features
@@ -16,14 +27,13 @@ Initial development and implementation of web-site to replace the current web-si
   * Phrase translations
 * Testing implementation
 * Integration with Docker
-* Enablement of CI/CD processes
 
 This will _not_ implement, or make available to users:
 
 * User accounts
 * Twitter/X integration
 
-## Phase II
+## Phase III
 
 * User accounts, including:
   * Login
@@ -34,7 +44,7 @@ This will _not_ implement, or make available to users:
   * Books
   * YouTube
 
-## Phase III
+## Phase IV
 
 * Computed translations using statistical analysis to provide a more free-format translation service, using:
   * Votes
