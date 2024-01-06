@@ -9,6 +9,8 @@ Principles of development:
 * Content can be imported and indexed for publication and inclusion in known indexing providing results for translation.
 * "Free-form" translations must be available, which can be derived from word adjacency with appropriate indication of confidence.
 * Translations can be voted up and down and comments left to support future search queries.
+* An Application Programming Interface) will be provided to allow client to interact with the site.
+* Security will be implemented, allowing separation of roles and capability according to requirement.
 
 # Non-functional Requirements
 
