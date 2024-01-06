@@ -1,7 +1,7 @@
 
 ## Get the latest version
 
-Don't forget to get the latest version of the code (for your current branch). From any folder in the repository, update your local Git repository suing:
+Don't forget to get the latest version of the code (for your current branch). From any folder in the repository, update your local Git repository using:
 
 `git pull`
 
