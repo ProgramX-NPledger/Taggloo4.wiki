@@ -15,7 +15,7 @@ This creates a user secrets file and binds it to the unique identifier used by t
 
 You must add secrets to this file using the following commands.
 
-1. Key used for signing JWT Tokens
+1. Key used for signing JWT Tokens  
    `dotnet user-secrets set "Security:JwtPolicy:TokenKey" "<any-random-string-with-length-greater-than-sixty-four-characters>"`
 
 
