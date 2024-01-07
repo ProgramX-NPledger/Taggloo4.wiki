@@ -17,6 +17,10 @@ Access to management functions, eg. performing indexing, etc.
 
 Access to translation functions. This is a default Role applied to all web site users.
 
+### CanCreateUser
+
+Ability to create a new User. This Role can should not be given to individual users unless they should be able to create new Users - potentially in bulk. Therefore, this should be limited to a guest/anonymous user capacity.
+
 ### DataImporter
 
 Ability to import data into the Taggloo database. This will be required for automated access to the API for purposes of bulk importing.
