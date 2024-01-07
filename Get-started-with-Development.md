@@ -5,14 +5,16 @@
 
 ## Configure secrets
 
-In the `Taggloo4.Web` project directory, create a User Secrets command using:
+Secrets must be stored in a secure location and must never be submitted to source control. Secrets are not portable across servers. 
 
-`dotnet user-secrets init --id c432025f-c1d4-4db1-8060-ab1ba0934cb8`
+In the `API` project directory, create a User Secrets command using:
 
-Thie creates a user secrets file and binds it to the unique identifier used by the `.csproj` file.
+`dotnet user-secrets init`
 
-Add the configuration string to your local SQL Server instance using:
+This creates a user secrets file and binds it to the unique identifier used by the `.csproj` file.
 
-`dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Data Source=(localdb)\mssqllocaldb; Database=Taggloo4; Trusted_Connection=True; MultipleActiveResultSets=true"`
+You must add secrets to this file using the following command:
+
+`dotnet user-secrets set "Security:JwtPolicy:TokenKey" "<any-random-string-with-length-greater-than-sixty-four-characters>"`
 
 
