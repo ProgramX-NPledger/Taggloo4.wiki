@@ -7,6 +7,6 @@ Don't forget to get the latest version of the code (for your current branch). Fr
 
 ## Update your database schema
 
-There may be changes to the database and its schema. Be sure to update your local copy by running (from the `Taggloo4.Web` project folder:
+There may be changes to the database and its schema. Be sure to update your local copy by running (from the `API` project folder:
 
 `dotnet ef database update`
