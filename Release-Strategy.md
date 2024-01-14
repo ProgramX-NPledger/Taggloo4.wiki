@@ -14,4 +14,4 @@ The `release/beta` branch is used to build a pre-release version of Taggloo. Mer
 
 ## Production
 
-The 'main' branch is considered stable and suitable for Production use. Merges into this branch from `release/beta` are less frequent, providing a more stable release cadence for comfort and reduction of risk.
+The `main` branch is considered stable and suitable for Production use. Merges into this branch from `release/beta` are less frequent, providing a more stable release cadence for comfort and reduction of risk.
