@@ -26,3 +26,4 @@
 * How to:
   * [Use the API](use-the-api)
   * Connect to the API
+* [Release strategy](release-strategy)
