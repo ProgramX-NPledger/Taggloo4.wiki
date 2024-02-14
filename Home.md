@@ -16,6 +16,7 @@
 
 ## Administrator Documentation
 
+* [Installing a new site](installing-a-new-site)
 * How to:
   * Import content for indexing and translation
 
