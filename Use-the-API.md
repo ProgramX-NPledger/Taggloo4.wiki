@@ -2,7 +2,7 @@ The API has been built with RESTful and HATEOS principles, allowing discovery of
 
 # Authentication
 
-Authentication with the API is using the the following call:
+Authentication with the API is possible using the the following call:
 
 `POST https://taggloo.im/api/v4/login`
 
