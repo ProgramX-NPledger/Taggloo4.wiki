@@ -6,6 +6,8 @@ Authentication with the API is possible using the the following call:
 
 `POST https://taggloo.im/api/v4/login`
 
+(Use your server host instead of `taggloo.im` if targeting a different instance of Taggloo.)
+
 with a JSON Payload in the Body:
 
 ```
@@ -15,7 +17,7 @@ with a JSON Payload in the Body:
 }
 ```
 
-If successful, this will return an HTTP status 200 with a JSON such as that below:
+If successful, this will return an HTTP status 200 with a JSON response such as that below:
 
 ```
 {
