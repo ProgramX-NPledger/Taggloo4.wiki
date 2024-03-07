@@ -27,6 +27,6 @@
 * How to:
   * [Use the API](use-the-api)
   * Connect to the API
-    * [Extract data from the API](api/extract-data-from-the-api)
-    * [Import data into the API](api/import-data-into-the-api)
+    * [Extract data from the API](extract-data-from-the-api)
+    * [Import data into the API](import-data-into-the-api)
 * [Release strategy](release-strategy)
