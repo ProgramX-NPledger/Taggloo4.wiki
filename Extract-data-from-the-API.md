@@ -22,7 +22,7 @@ The Languages configured in the Taggloo database may be exported using the `lang
 
 Retrieve Languages in Taggloo using the following endpoint:
 
-`GET https://taggloo.im/api/v4/languages[?[ietfLanguageCode=en-GB&][offsetIndex=0&][pageSize=10]`
+`GET https://taggloo.im/api/v4/languages[?[ietfLanguageCode=en-GB&][offsetIndex=0&][pageSize=10]]`
 
 Where:
 * `ietfLanguageCode` (optional) if specified, limits output to the specified language. eg. IETF Language Tag `en-GB`
@@ -90,7 +90,7 @@ The Dictionaries configured in the Taggloo database may be exported using the `d
 
 Retrieve Dictionaries in Taggloo using the following endpoint:
 
-`GET https://taggloo.im/api/v4/dictionaries[?[id=1&][ietfLanguageCode=en-GB&][offsetIndex=0&][pageSize=10]`
+`GET https://taggloo.im/api/v4/dictionaries[?[id=1&][ietfLanguageCode=en-GB&][offsetIndex=0&][pageSize=10]]`
 
 Where:
 * `id` (optional) if specified, limits output to the single requested Dictionary. eg. `1` for Dictionary ID 1.
@@ -169,7 +169,7 @@ The Words configured in the Taggloo database may be exported using the `words` e
 
 Retrieve Words in Taggloo using the following endpoint:
 
-`GET https://taggloo.im/api/v4/words[?[word=hello&][dictionaryId=1&][externalId=A123&][offsetIndex=0&][pageSize=10]`
+`GET https://taggloo.im/api/v4/words[?[word=hello&][dictionaryId=1&][externalId=A123&][offsetIndex=0&][pageSize=10]]`
 
 Where:
 * `word` (optional) if specified, limits output to the requested word, eg. `hello`
