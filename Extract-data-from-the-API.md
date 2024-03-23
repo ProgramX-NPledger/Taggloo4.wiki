@@ -1,4 +1,4 @@
-Exporting content autonomously requires use of the Taggloo API and the dataExporter or administrator roles.
+Exporting content autonomously requires use of the Taggloo API and the `dataExporter` or `administrator` roles. If you do not have these roles, you will receive a `401` response.
 
 # Exporting
 
