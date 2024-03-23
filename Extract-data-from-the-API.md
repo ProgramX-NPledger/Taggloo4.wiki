@@ -1,4 +1,4 @@
-Importing or creating content autonomously requires use of the Taggloo API and the dataExporter or administrator roles.
+Exporting content autonomously requires use of the Taggloo API and the dataExporter or administrator roles.
 
 # Exporting
 
