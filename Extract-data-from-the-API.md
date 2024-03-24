@@ -8,6 +8,7 @@ It is possible to extract data from a number of andpoints, according to the data
 * All responses have a `links` collection, which contains sufficient information to be able to move around the Taggloo graph. The `rel` link can be:
   * `self` refers to the request itself, if one was to perform the request again.
   * `nextpage` refers to the next page, if available and using the same criteria and request parameters as the current page.
+  * `previouspage` refers to the previous page, if available and using the same criteria and request parameters as the current page.
 * Each request contains its results in the `results` array.
 * Results which are paged return three properties:
   * `fromIndex` identifies the index of the first returned item in the wider collection (index of first item in this page from the wider collection)
