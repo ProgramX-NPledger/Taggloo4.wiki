@@ -2,7 +2,7 @@ Exporting content autonomously requires use of the Taggloo API and the `dataExpo
 
 # Exporting
 
-It is possible to extract data from a number of andpoints, according to the data type required.
+It is possible to extract data from a number of endpoints, according to the data type required.
 
 * Extracting data is performed in _pages_, therefore one must call for the first page with a limit of items returned, which will return how many items there are, along with a link for the next page using the same request size, if available.
 * All responses have a `links` collection, which contains sufficient information to be able to move around the Taggloo graph. The `rel` link can be:
