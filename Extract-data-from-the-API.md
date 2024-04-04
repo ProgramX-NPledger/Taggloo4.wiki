@@ -291,7 +291,7 @@ This returns a `200 OK` result and a model such as:
             "links": [
                 {
                     "rel": "self",
-                    "href": "https://beta.taggloo.im/api/v4/words/9",
+                    "href": "https://beta.taggloo.im/api/v4/phrases/9",
                     "action": "get",
                     "types": [
                         "application/json"
@@ -319,7 +319,7 @@ This returns a `200 OK` result and a model such as:
             "links": [
                 {
                     "rel": "self",
-                    "href": "https://beta.taggloo.im/api/v4/words/10",
+                    "href": "https://beta.taggloo.im/api/v4/phrases/10",
                     "action": "get",
                     "types": [
                         "application/json"
@@ -348,7 +348,7 @@ This returns a `200 OK` result and a model such as:
     "links": [
         {
             "rel": "self",
-            "href": "https://beta.taggloo.im/api/v4/words?word=&offsetIndex=0&pageSize=10",
+            "href": "https://beta.taggloo.im/api/v4/phrases?phrase=&offsetIndex=0&pageSize=10",
             "action": "get",
             "types": [
                 "application/json"
