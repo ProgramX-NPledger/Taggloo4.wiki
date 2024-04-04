@@ -264,4 +264,104 @@ This returns a `200 OK` result and a model such as:
 
 ## Phrases
 
+The Phrases configured in the Taggloo database may be exported using the `phrases` endpoint.
+
+### Get multiple Phrases
+
+Retrieve Phrases in Taggloo using the following endpoint:
+
+`GET https://taggloo.im/api/v4/phrases[?[phrase=hello%20world&][dictionaryId=1&][externalId=A123&][offsetIndex=0&][pageSize=10]]`
+
+Where:
+* `phrase` (optional) if specified, limits output to the requested phrase, eg. `hello world`
+* `dictionaryId` (optional) if specified, limits output to the requested Dictionary. eg. `1`
+* `externalId` (optional) if specified, limits output to phrases with the specified external identifier. An external identifier may be applied to each Phrase to provide a link with an external data source. eg, `A123`
+* `offsetIndex` (optional) if specified, starts output at a particular index. eg. `0` to start from the beginning. If not specified, `0` is presumed.
+* `pageSize` (optional) returns up to the number of items requested, if available. This is particularly useful when combined with `offsetIndex` to provide a paging capability. eg. `10` items. If not specified, the maximum items per page is returned as defined by `Defaults.MaxItems`.
+
+This returns a `200 OK` result and a model such as:
+
+```
+{
+    "results": [
+        // other results
+        {
+            "id": 9,
+            "phrase": "a black sheep",
+            "links": [
+                {
+                    "rel": "self",
+                    "href": "https://beta.taggloo.im/api/v4/words/9",
+                    "action": "get",
+                    "types": [
+                        "application/json"
+                    ]
+                },
+                {
+                    "rel": "dictionary",
+                    "href": "https://beta.taggloo.im/api/v4/dictionaries/1",
+                    "action": "get",
+                    "types": [
+                        "application/json"
+                    ]
+                }
+            ],
+            "createdByUserName": "Taggloo",
+            "createdAt": "2012-06-29T10:01:06.177",
+            "createdOn": "46.31.203.19",
+            "dictionaryId": 1,
+            "externalId": "Taggloo2-Word-284812",
+            "ietfLanguageTag": "en-GB"
+        },
+        {
+            "id": 10,
+            "phrase": "a boat trip",
+            "links": [
+                {
+                    "rel": "self",
+                    "href": "https://beta.taggloo.im/api/v4/words/10",
+                    "action": "get",
+                    "types": [
+                        "application/json"
+                    ]
+                },
+                {
+                    "rel": "dictionary",
+                    "href": "https://beta.taggloo.im/api/v4/dictionaries/1",
+                    "action": "get",
+                    "types": [
+                        "application/json"
+                    ]
+                }
+            ],
+            "createdByUserName": "Taggloo",
+            "createdAt": "2012-06-29T10:01:06.177",
+            "createdOn": "46.31.203.19",
+            "dictionaryId": 1,
+            "externalId": "Taggloo2-Word-284813",
+            "ietfLanguageTag": "en-GB"
+        }
+    ],
+    "fromIndex": 0,
+    "totalItemsCount": 104131,
+    "pageSize": 10,
+    "links": [
+        {
+            "rel": "self",
+            "href": "https://beta.taggloo.im/api/v4/words?word=&offsetIndex=0&pageSize=10",
+            "action": "get",
+            "types": [
+                "application/json"
+            ]
+        }
+    ]
+}
+```
+
+* Use no parameters to return the first page of results with no filter.
+* Within each Phrase result the `links` collection has items with `rel`:
+  * `dictionary` to get the Dictionary of the Phrase.
+
+## Word Translations
+
 (tbd)
