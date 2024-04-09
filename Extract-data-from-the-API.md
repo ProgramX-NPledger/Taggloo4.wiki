@@ -204,7 +204,15 @@ This returns a `200 OK` result and a model such as:
                     "types": [
                         "application/json"
                     ]
-                }
+                },
+                {
+                    "rel": "translation",
+                    "href": "http://beta.taggloo.im/api/v4/words/403379",
+                    "action": "get",
+                    "types": [
+                        "application/json"
+                    ]
+                },
             ],
             "createdByUserName": "Taggloo",
             "createdAt": "2012-06-29T10:01:06.177",
@@ -261,6 +269,7 @@ This returns a `200 OK` result and a model such as:
 * Use no parameters to return the first page of results with no filter.
 * Within each Word result the `links` collection has items with `rel`:
   * `dictionary` to get the Dictionary of the Word.
+  * `translation` to get a translation of the Word. Following the Word to its Dictionary will reveal the Word language.
 
 ## Phrases
 
