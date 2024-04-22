@@ -341,6 +341,14 @@ This returns a `200 OK` result and a model such as:
                     "types": [
                         "application/json"
                     ]
+                },
+                {
+                    "rel": "translation",
+                    "href": "https://beta.taggloo.im/api/v4/phrases/38099",
+                    "action": "get",
+                    "types": [
+                        "application/json"
+                    ]
                 }
             ],
             "createdByUserName": "Taggloo",
@@ -370,6 +378,7 @@ This returns a `200 OK` result and a model such as:
 * Use no parameters to return the first page of results with no filter.
 * Within each Phrase result the `links` collection has items with `rel`:
   * `dictionary` to get the Dictionary of the Phrase.
+  * `translation` to get a translation of the Phrase. Following the Phrase to its Dictionary will reveal the Phrase language.
 
 ## Word Translations
 
