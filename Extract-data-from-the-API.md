@@ -213,6 +213,14 @@ This returns a `200 OK` result and a model such as:
                         "application/json"
                     ]
                 },
+                {
+                    "rel": "wordinphrases",
+                    "href": "http://localhost:5067/api/v4/wordinphrases?wordid=434571",
+                    "action": "get",
+                   "types": [
+                        "application/json"
+                   ]
+                }
             ],
             "createdByUserName": "Taggloo",
             "createdAt": "2012-06-29T10:01:06.177",
@@ -270,6 +278,7 @@ This returns a `200 OK` result and a model such as:
 * Within each Word result the `links` collection has items with `rel`:
   * `dictionary` to get the Dictionary of the Word.
   * `translation` to get a translation of the Word. Following the Word to its Dictionary will reveal the Word language.
+  * `wordinphrases` to get Phrases that contain the Word.
 
 ## Phrases
 
@@ -349,6 +358,14 @@ This returns a `200 OK` result and a model such as:
                     "types": [
                         "application/json"
                     ]
+                },
+                {
+                     "rel": "wordinphrases",
+                     "href": "http://localhost:5067/api/v4/wordinphrases?phraseId=434571",
+                     "action": "get",
+                     "types": [
+                         "application/json"
+                     ]
                 }
             ],
             "createdByUserName": "Taggloo",
@@ -379,7 +396,126 @@ This returns a `200 OK` result and a model such as:
 * Within each Phrase result the `links` collection has items with `rel`:
   * `dictionary` to get the Dictionary of the Phrase.
   * `translation` to get a translation of the Phrase. Following the Phrase to its Dictionary will reveal the Phrase language.
+  * `wordinphrases` to get Words contained within the Phrase.
 
-## Word Translations
+## Words in Phrases
 
-(tbd)
+Taggloo contains an index of relationships between Words and Phrases. The `wordsinphrases` endpoint can be used to query this index and allow reconstitution of Phrases.
+
+### Get multiple Words in Phrases
+
+Retrieve Words In Phrases in Taggloo using the following endpoint:
+
+`GET https://taggloo.im/api/v4/wordsinphrases[?[wordId=h1&][phraseId=1&][offsetIndex=0&][pageSize=10]]`
+
+Where:
+* `wordId` (optional) if specified, limits output to the requested Word. eg. `1`
+* `phraseId` (optional) if specified, limits output to the requested Phrase. eg. `1`
+* `offsetIndex` (optional) if specified, starts output at a particular index. eg. `0` to start from the beginning. If not specified, `0` is presumed.
+* `pageSize` (optional) returns up to the number of items requested, if available. This is particularly useful when combined with `offsetIndex` to provide a paging capability. eg. `10` items. If not specified, the maximum items per page is returned as defined by `Defaults.MaxItems`.
+
+This returns a `200 OK` result and a model such as:
+
+```
+{
+    "results": [
+        {
+            "id": 25171,
+            "inPhraseId": 1,
+            "wordId": 434571,
+            "ordinal": 1,
+            "thePhrase": "A bad reaper never got a good sickle",
+            "theWord": "A",
+            "createdByUserName": "DELLXPS-15\\progr",
+            "createdOn": "DELLXPS-15",
+            "createdAt": "2024-04-24T21:20:49.2117986",
+            "links": [
+                {
+                    "rel": "self",
+                    "href": "http://localhost:5067/api/v4/phrases/25171",
+                    "action": "get",
+                    "types": [
+                        "application/json"
+                    ]
+                },
+                {
+                    "rel": "word",
+                    "href": "http://localhost:5067/api/v4/words/434571",
+                    "action": "get",
+                    "types": [
+                        "application/json"
+                    ]
+                },
+                {
+                    "rel": "phrase",
+                    "href": "http://localhost:5067/api/v4/phrases/1",
+                    "action": "get",
+                    "types": [
+                        "application/json"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 25172,
+            "inPhraseId": 1,
+            "wordId": 434572,
+            "ordinal": 2,
+            "thePhrase": "A bad reaper never got a good sickle",
+            "theWord": "bad",
+            "createdByUserName": "DELLXPS-15\\progr",
+            "createdOn": "DELLXPS-15",
+            "createdAt": "2024-04-24T21:20:49.3930895",
+            "links": [
+                {
+                    "rel": "self",
+                    "href": "http://localhost:5067/api/v4/phrases/25172",
+                    "action": "get",
+                    "types": [
+                        "application/json"
+                    ]
+                },
+                {
+                    "rel": "word",
+                    "href": "http://localhost:5067/api/v4/words/434572",
+                    "action": "get",
+                    "types": [
+                        "application/json"
+                    ]
+                },
+                {
+                    "rel": "phrase",
+                    "href": "http://localhost:5067/api/v4/phrases/1",
+                    "action": "get",
+                    "types": [
+                        "application/json"
+                    ]
+                }
+            ]
+        },
+        // other words in phrase
+    ],
+    "fromIndex": 0,
+    "totalItemsCount": 8,
+    "pageSize": 10,
+    "links": [
+        {
+            "rel": "self",
+            "href": "http://localhost:5067/api/v4/wordInPhrases?phraseId=1&)offsetIndex=0&",
+            "action": "get",
+            "types": [
+                "application/json"
+            ]
+        }
+    ],
+    "deltaMs": 34.1276
+}
+```
+
+Results are returned sorted by Phrase ID and then Ordinal.
+
+* Use no parameters to return the first page of results with no filter.
+* Within each Phrase result the `links` collection has items with `rel`:
+  * `word` to get the Word.
+  * `phrase` to get the Phrase.
+
