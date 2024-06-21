@@ -113,6 +113,9 @@ This returns a `200 OK` result and a model such as:
             "createdByUserName": "administrator",
             "createdAt": "2024-03-20T21:56:48.0725642",
             "createdOn": "46.31.203.19",
+            "contentTypeKey": "Word",
+            "contentTypeFriendlyName": "Word",
+            "controller": "words",
             "links": [
                 {
                     "rel": "self",
@@ -161,6 +164,7 @@ This returns a `200 OK` result and a model such as:
 * Within each Dictionary result the `links` collection has items with `rel`:
   * `firstwords` to get the first page of Words in the Dictionary.
   * `language` to get the Language of the Dictionary
+* Within each Dictionary result, it is possible to use the `contentTypeKey` to affect behaviour of a consuming application based on the type of content within the Dictionary. The `controllers` property gives a partial endpoint.
 
 ## Words
 
