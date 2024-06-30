@@ -24,6 +24,8 @@
 
 * [Get started with Development](get-started-with-development)
 * [Each time you come back](each-time-you-come-back)
+* Create your own instance
+  * [Styling](styling)
 * How to:
   * [Use the API](use-the-api)
   * Connect to the API
