@@ -14,7 +14,7 @@ This View Model has fields related to the `Index` view's behaviour.
 
 The `Index` view contains the `_LargeTranslateForm` Partial View, which uses an implementation of the `ILargeTranslateFormViewModel` View Model, which is implemented by the `IndexViewModel`.
 
-The `IndexViewModel` is constructed using the `IndexViewModelFactory`, which itself delegates the population of fields for the `ILargeTranslateFormViewModel` to a further View Model Factory`, `LargeTranslateFormViewModelFactory`.
+The `IndexViewModel` is constructed using the `IndexViewModelFactory`, which itself delegates the population of fields for the `ILargeTranslateFormViewModel` to a further View Model Factory, `LargeTranslateFormViewModelFactory`.
 
 ## Creation vs. Configuration of View Models
 
