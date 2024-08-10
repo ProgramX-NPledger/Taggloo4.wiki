@@ -31,4 +31,7 @@
   * Connect to the API
     * [Extract data from the API](extract-data-from-the-api)
     * [Import data into the API](import-data-into-the-api)
+* Application Architecture
+  * [View Models](view-models)
+  * [Views vs. Partial Views](views-vs-partial-views)
 * [Release strategy](release-strategy)
