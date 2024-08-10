@@ -10,7 +10,7 @@ View Models for Partial Views are defined as interfaces, implemented by the View
 
 The page View Model is the `IndexViewModel`.
 
-This View Model has fields related to the `Index` views behaviour.
+This View Model has fields related to the `Index` view's behaviour.
 
 The `Index` view contains the `_LargeTranslateForm` Partial View, which uses an implementation of the `ILargeTranslateFormViewModel` View Model, which is implemented by the `IndexViewModel`.
 
