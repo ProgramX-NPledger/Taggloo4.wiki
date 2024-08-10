@@ -24,7 +24,7 @@ View Models are _created_ when rendering an initial page, typically upon a `GET`
 
 View Models are _configured_ when populating a Partial View or when responding to a page response, eg. a `PUT` or a `POST`. The View Model is passed as a `ref` parameter to the configuration method to allow for type covariance when a View Model implements many interfaces used across multiple Partial Views.
 
-Consider the following code in the `HomeController`, which illustrated this approach, this uses `Create` as a result of a `GET`:
+Consider the following code in the `HomeController`, which illustrates this approach, this uses `Create` as a result of a `GET`:
 
 ```
     public async Task<IActionResult> Index()
