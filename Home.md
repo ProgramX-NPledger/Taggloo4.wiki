@@ -16,6 +16,7 @@
 
 ## Administrator Documentation
 
+* [Administration are and Dashboard](admin-area)
 * [Installing a new site](installing-a-new-site)
 * How to:
   * Import content for indexing and translation
