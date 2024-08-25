@@ -1,12 +1,8 @@
-The application will be implemented in Microsoft .NET v7, providing high performance and portability across platforms.
+The application is implemented in Microsoft .NET v8, providing high performance and portability across platforms.
 
 ## Web site
 
-The web site will be implemented as a hybrid SPA, with the following structure:
-
-* **Home page**: Standard Razor page with search criteria and launch points for content. Searching for a phrase will navigate to the search application SPA.
-* **Search application SPA**: Angular-powered page that will communicate woth the web-site API and provide translation services
-* **Administration**: TBA 
+The web site will be implemented as a web-site, using ASP.NET MVC.
 
 ## API
 
