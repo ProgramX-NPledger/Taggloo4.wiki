@@ -142,3 +142,59 @@ public class WordTranslationResultItem : TranslationResultItem
 
 The data returned in this object will be specific to the Translator.
 
+# The View
+
+The View must be created in the `Views/Translate` folder for it to be resolved for rendering. Views are rendered in two modes:
+
+* **Summary mode** is used as part of an overall Translation and is the first page of results users will see. This contains Translations of the query across multiple translators, eg. Words, Phrases, etc. This mode only shows up to a fixed number (eg. 5) of the first results, along with a "More" link to allow access to more results. These views are generated asynchronously using Hangfire/SignalR and are rendered to a `string` before being sent to the browser. Therefore, **there is no `HttpContext` when rendering the View`, which is why links have to be created without using the URL helpers.
+* **Detail mode** can be accessed from results in the _Summary mode_ by clicking the "More" link. The Detail mode only displays for a single Translator and will provide access to all the results, using paging. The Translator View does not need to deal with paging, which is handled by the containing View.
+
+A typical View would look like:
+
+```
+@using System.Web
+@using API.Translation
+@using API.Translation.Translators.Results
+@using Microsoft.AspNetCore.Mvc.Routing
+@model API.Translation.TranslationResultsWithMetaData
+
+<div class="row">
+    <div class="col-4">
+        <h3><em>&quot;@Model.TranslationRequest.Query&quot;</em></h3>
+    </div>
+    <div class="col-8">
+        @if (Model.TranslationResults.ResultItems!.Any())
+        {
+            <ul>
+                @for (int i = 1; i <= Model.TranslationResults.MaximumItems; i++)
+                {
+                    TranslationResultItem resultItem = Model.TranslationResults.ResultItems!.ElementAt(i-1);
+                    WordTranslationResultItem wordTranslationResultItem = (WordTranslationResultItem)resultItem;
+                    <li>
+                        <a href="@($"/translate/translate?Query={HttpUtility.UrlEncode(wordTranslationResultItem.Translation)}&FromLanguageCode={HttpUtility.UrlEncode(Model.TranslationRequest.ToLanguageCode)}&ToLanguageCode={HttpUtility.UrlEncode(Model.TranslationRequest.FromLanguageCode)}")">
+                            @wordTranslationResultItem.Translation
+                        </a>
+                    </li>
+                }
+            </ul>
+            @if (!Model.IsRenderedAsDetailsView && Model.TranslationResults.ResultItems!.Count() > 1) // Model.MaximumItemsToDisplayInTranslationSummaries)
+            {
+                <p class="more-results"><a href="@($"/translate/details?Query={HttpUtility.UrlEncode(Model.TranslationRequest.Query)}&FromLanguageCode={HttpUtility.UrlEncode(Model.TranslationRequest.FromLanguageCode)}&ToLanguageCode={HttpUtility.UrlEncode(Model.TranslationRequest.ToLanguageCode)}&Translators={Model.Translator}")">More &gt;</a></p>
+            }
+            
+        }
+        else
+        {
+            <p>There were no matches.</p>
+        }
+    </div>
+</div>
+
+```
+
+This View is form the `WordTranslator` and illustrates basic concepts:
+
+* The `TranslationResultsWithMetaData` model contains the `TranslationResults` along with meta data about the response, for example, the `TimeTaken` provides a delta for the `ITranslator`s processing time.
+* The original request is available as part of the `TranslationResultsWithMetaData` View Model using the `TranslationRequest` property. This will include the original query and language selections.
+* The results of the translation are available from the `TranslationResults` property, with the individual results in the `ResultItems` property. This will include the output of the `ITranslator`, each item can be cast to the more useful sub-class to be able to render appropriately.
+* The same View can be used in both Summary and Detail modes, which can be identified using the `IsRenderedAsDetailsView` property, which can be used to render the "More" link.
