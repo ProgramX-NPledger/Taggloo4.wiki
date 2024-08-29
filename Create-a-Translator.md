@@ -144,7 +144,7 @@ The data returned in this object will be specific to the Translator.
 
 # The View
 
-The View must be created in the `Views/Translate` folder for it to be resolved for rendering. View must be named the same as their `ITranslator` type name. Views are rendered in two modes:
+The View must be created in the `Views/Translate` folder for it to be resolved for rendering. Views must be named the same as their `ITranslator` type name. Views are rendered in two modes:
 
 * **Summary mode** is used as part of an overall Translation and is the first page of results users will see. This contains Translations of the query across multiple translators, eg. Words, Phrases, etc. This mode only shows up to a fixed number (eg. 5) of the first results, along with a "More" link to allow access to more results. These views are generated asynchronously using Hangfire/SignalR and are rendered to a `string` before being sent to the browser. Therefore, **there is no `HttpContext` when rendering the View`, which is why links have to be created without using the URL helpers.
 * **Detail mode** can be accessed from results in the _Summary mode_ by clicking the "More" link. The Detail mode only displays for a single Translator and will provide access to all the results, using paging. The Translator View does not need to deal with paging, which is handled by the containing View.
