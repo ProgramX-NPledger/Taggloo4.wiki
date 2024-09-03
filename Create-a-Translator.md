@@ -8,7 +8,9 @@ There are three components of a Translator:
 
 The translation functionality does not use the async/await pattern because it is designed to be called asynchronously itself, therefore the implementation of this pattern would yield little benefit.
 
-# The `ITranslatorFactory`
+# Create a Translator
+
+## The `ITranslatorFactory`
 
 Creates the implementation of an `ITranslator`, configuring data sources, etc. in the process. A typical `ITranslatorFactory` will appear similar to the `IWordTranslatorFactory`:
 
@@ -31,7 +33,7 @@ public class WordTranslatorFactory : ITranslatorFactory
 
 Implementations of `ITranslatorFactory` are maintained in the `Taggloo.Web.Translation.Translators.Factories` namespace.
 
-# The `ITranslator`
+## The `ITranslator`
 
 The translation itself is performed by the implementation of `ITranslator`. Created by the `ITranslatorFactory`, this will have been pre-configured with necessary configuration and datastore connections and will use these to generate Translation Results.
 
@@ -142,7 +144,7 @@ public class WordTranslationResultItem : TranslationResultItem
 
 The data returned in this object will be specific to the Translator.
 
-# The View
+## The View
 
 The View must be created in the `Views/Translate` folder for it to be resolved for rendering. Views must be named the same as their `ITranslator` type name. Views are rendered in two modes:
 
@@ -198,3 +200,8 @@ This View is form the `WordTranslator` and illustrates basic concepts:
 * The original request is available as part of the `TranslationResultsWithMetaData` View Model using the `TranslationRequest` property. This will include the original query and language selections.
 * The results of the translation are available from the `TranslationResults` property, with the individual results in the `ResultItems` property. This will include the output of the `ITranslator`, each item can be cast to the more useful sub-class to be able to render appropriately.
 * The same View can be used in both Summary and Detail modes, which can be identified using the `IsRenderedAsDetailsView` property, which can be used to render the "More" link.
+
+# Configuration
+
+Translators are configured by adding a row with the same Translator Key to the `TranslatorConfiguration` table. This allows basic configuration of each Translator, including whether it should be enabled.
+
