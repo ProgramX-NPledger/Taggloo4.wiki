@@ -201,7 +201,18 @@ This View is form the `WordTranslator` and illustrates basic concepts:
 * The results of the translation are available from the `TranslationResults` property, with the individual results in the `ResultItems` property. This will include the output of the `ITranslator`, each item can be cast to the more useful sub-class to be able to render appropriately.
 * The same View can be used in both Summary and Detail modes, which can be identified using the `IsRenderedAsDetailsView` property, which can be used to render the "More" link.
 
-# Configuration
+# Using Translators
+
+## Resolving Translators
+
+Translators are created and used by using the `TranslationFactoryService` service.
+
+The `GetTranslatorFactoriesAsync` function will return the requested `ITranslatorFactory` items which may be used to create an `ITranslator`.
+
+## Configuration
 
 Translators are configured by adding a row with the same Translator Key to the `TranslatorConfiguration` table. This allows basic configuration of each Translator, including whether it should be enabled.
+
+If there is no configuration defined, the `DefaultTranslationConfiguration` will be utilised.
+
 
