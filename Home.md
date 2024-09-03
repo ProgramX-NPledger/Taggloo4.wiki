@@ -28,7 +28,7 @@
 * Create your own instance
   * [Styling](styling)
 * How to:
-  * [Create a Translator](create-a-translator)
+  * [Translators](create-a-translator)
   * [Use the REST API](use-the-api)
   * Connect to the API
     * [Extract data from the API](extract-data-from-the-api)
