@@ -20,6 +20,7 @@
 * [Installing a new site](installing-a-new-site)
 * How to:
   * Import content for indexing and translation
+* [Security roles and their meaning](security-roles)
 
 ## Developer Documentation
 
