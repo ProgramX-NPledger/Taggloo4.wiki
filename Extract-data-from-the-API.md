@@ -523,3 +523,95 @@ Results are returned sorted by Phrase ID and then Ordinal.
   * `word` to get the Word.
   * `phrase` to get the Phrase.
 
+## Community Content Items
+
+Community Content Items represent content that has been discovered, retrieved and indexed from the internet into the Taggloo corpus.
+
+### Get multiple Community Content Items
+
+Retrieve Community Content Items in Taggloo using the following endpoint:
+
+`GET https://taggloo.im/api/v4/communictycontentitems[?[containingText=hello%20world&][dictionaryId=1&][hash=A123&][hashAlgorithm=MD5&][ietfLanguageTag=en-GB&][offsetIndex=0&][pageSize=10]]`
+
+Where:
+* `containingText` (optional) if specified, limits output to the containing text, eg. `hellow world`
+* `dictionaryId` (optional) if specified, limits output to the requested Dictionary. eg. `1`
+* `hash` (optional) if specified, limits output to the requested hash. This is useful for identifying if content has already been imported.
+* `hashAlgorithm` (optional) most often used with `hash` parameter, limits output of hashed content to content hashed using specified algorithm.
+* `offsetIndex` (optional) if specified, starts output at a particular index. eg. `0` to start from the beginning. If not specified, `0` is presumed.
+* `pageSize` (optional) returns up to the number of items requested, if available. This is particularly useful when combined with `offsetIndex` to provide a paging capability. eg. `10` items. If not specified, the maximum items per page is returned as defined by `Defaults.MaxItems`.
+
+This returns a `200 OK` result and a model such as:
+
+```
+{
+    "results": [
+        // other results
+        {
+            "id": 9,
+            "hash": "123456789abcdef",
+            "hashAlgorithm":" MD5",
+            "title": "Euro 2012 - Yn  Pholynn neu-nhee Yn Phobblaght Check nane #manx #gaelg",
+            "authorName": "greinneyder (Greinneyder )",
+            "authorUrl": "http://twitter.com/greinneyder",
+            "imageUrl": "http://a0.twimg.com/profile_images/1576790492/mish_normal.jpg",
+            "synopsisText": "Euro 2012 - Yn  Pholynn neu-nhee Yn Phobblaght Check nane <a href="http://search.twitter.com/search?q=%23manx" title="#manx" class=" ">#manx</a> <a href="http://search.twitter.com/search?q=%23gaelg" title="#gaelg" class=" ">#gaelg</a>",
+            "ietfLanguageTag": "gv-GV",
+            "originalSynopsisHtml": "Euro 2012 - Yn  Pholynn neu-nhee Yn Phobblaght Check nane <a href="http://search.twitter.com/search?q=%23manx" title="#manx" class=" ">#manx</a> <em><a href="http://search.twitter.com/search?q=%23gaelg" title="#gaelg" class=" ">#gaelg</a></em>"
+            "dictionaryId": 1,
+            "isTruncated": false,
+            "publishedAt": "2012-06-16 21:57:36.0000000",
+            "communityContentCollectionId": 1,
+            "retrievedAt": "2012-06-16 21:57:36.0000000",
+            "links": [
+                {
+                    "rel": "self",
+                    "href": "https://beta.taggloo.im/api/v4/phrases/9",
+                    "action": "get",
+                    "types": [
+                        "application/json"
+                    ]
+                },
+                {
+                    "rel": "dictionary",
+                    "href": "https://beta.taggloo.im/api/v4/dictionaries/1",
+                    "action": "get",
+                    "types": [
+                        "application/json"
+                    ]
+                },
+                {
+                    "rel": "collection",
+                    "href": "https://beta.taggloo.im/api/v4/communitycontentcollections/1",
+                    "action": "get",
+                    "types": [
+                        "application/json"
+                    ]
+                }
+            ],
+            "createdByUserName": "Taggloo",
+            "createdAt": "2012-06-29T10:01:06.177",
+            "createdOn": "46.31.203.19",
+        }
+    ],
+    "fromIndex": 0,
+    "totalItemsCount": 104131,
+    "pageSize": 10,
+    "links": [
+        {
+            "rel": "self",
+            "href": "https://beta.taggloo.im/api/v4/communitycontentitems?contianingText==&offsetIndex=0&pageSize=10",
+            "action": "get",
+            "types": [
+                "application/json"
+            ]
+        }
+    ]
+}
+```
+
+* Use no parameters to return the first page of results with no filter.
+* Within each Community Content Item result the `links` collection has items with `rel`:
+  * `dictionary` to get the Dictionary of the Phrase.
+  * `collection` to get the collection the item belongs to.
+
